@@ -187,6 +187,14 @@ body[data-theme] .overlay-btn-secondary { background-color: #555; } body[data-th
 .achievement-details p { margin: 0; font-size: 0.9rem; color: var(--color-hint); transition: color 0.3s; }
 .achievement-item.locked { opacity: 0.5; } .achievement-item.locked .achievement-icon { filter: grayscale(1); }
 
+/* --- Estadísticas del Jugador --- */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+.stat-card { background-color: var(--color-light-gray); padding: 20px; border-radius: 12px; text-align: center; transition: background-color 0.3s, transform 0.2s; box-shadow: 0 2px 8px var(--shadow-color); }
+.stat-card:hover { transform: translateY(-3px); }
+.stat-card h3 { font-size: 1rem; color: var(--color-hint); margin: 0 0 10px 0; }
+.stat-card h4 { font-size: 0.95rem; color: var(--color-text); margin: 0 0 8px 0; }
+.stat-value { font-size: 1.8rem; font-weight: bold; color: var(--color-black); margin: 0; }
+
 /* --- Tabla de Clasificación --- */
 .leaderboard-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
 .leaderboard-table th, .leaderboard-table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--color-grid); transition: border-color 0.3s, background-color 0.3s, color 0.3s; }
