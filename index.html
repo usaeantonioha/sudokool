@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Sudoku Profesional (Web)</title>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,6 +19,8 @@
                 <button id="main-menu-logo" class="logo-btn" aria-label="Información, Acerca de y Logros">S</button>
             </div>
             <div class="header-icons-right">
+                <button id="statistics-menu-btn" class="icon-btn" aria-label="Estadísticas">📊</button>
+                <button id="special-modes-menu-btn" class="icon-btn" aria-label="Modos Especiales">🎮</button>
                 <button id="settings-btn" class="icon-btn" aria-label="Configuración">⚙️</button>
             </div>
         </header>
@@ -83,6 +85,7 @@
                 <button class="tab-btn active" data-tab="info-tab">Información</button>
                 <button class="tab-btn" data-tab="about-tab">Acerca de</button>
                 <button class="tab-btn" data-tab="achievements-tab">Logros</button>
+                <button class="tab-btn" data-tab="statistics-tab">Estadísticas</button>
             </div>
             <div id="info-tab" class="tab-content active">
                  <h2>Cómo Jugar Sudoku</h2>
@@ -90,6 +93,27 @@
             </div>
             <div id="about-tab" class="tab-content"> <h2>Creado por</h2> <p class="creator-name">Enzo</p> </div>
             <div id="achievements-tab" class="tab-content"> <h2>Logros 🎖️</h2> <ul id="achievements-list" class="achievements-list"></ul> </div>
+            <div id="statistics-tab" class="tab-content">
+                <h2>📊 Estadísticas Detalladas</h2>
+                <div class="stats-container">
+                    <div class="stat-section">
+                        <h3>Victorias por Dificultad</h3>
+                        <div id="wins-by-difficulty"></div>
+                    </div>
+                    <div class="stat-section">
+                        <h3>Rachas Actuales</h3>
+                        <div id="streaks-by-difficulty"></div>
+                    </div>
+                    <div class="stat-section">
+                        <h3>Tiempo Promedio</h3>
+                        <div id="avg-time-by-difficulty"></div>
+                    </div>
+                    <div class="stat-section">
+                        <h3>Logros Desbloqueados</h3>
+                        <div id="achievements-progress-tab"></div>
+                    </div>
+                </div>
+            </div>
             <button class="overlay-btn back-btn">Volver</button>
         </div>
     </div>
@@ -153,8 +177,20 @@
                  <div class="setting-item toggle-setting"><label for="show-hint-toggle">Mostrar Botón Pista:</label><input type="checkbox" id="show-hint-toggle" class="toggle-switch" checked></div>
                  <div class="setting-item toggle-setting"><label for="show-pencil-toggle">Mostrar Botón Lápiz:</label><input type="checkbox" id="show-pencil-toggle" class="toggle-switch" checked></div>
                  <div class="setting-item toggle-setting"><label for="show-undo-toggle">Mostrar Botón Deshacer (en error):</label><input type="checkbox" id="show-undo-toggle" class="toggle-switch" checked></div>
+                 <div class="setting-item toggle-setting"><label for="high-contrast-toggle">Alto Contraste:</label><input type="checkbox" id="high-contrast-toggle" class="toggle-switch"></div>
+                 <div class="setting-item toggle-setting"><label for="reduce-motion-toggle">Reducir Movimiento:</label><input type="checkbox" id="reduce-motion-toggle" class="toggle-switch"></div>
             </div>
             <button class="overlay-btn back-btn">Cerrar</button>
+        </div>
+    </div>
+
+    <div id="special-modes-screen" class="overlay">
+        <div class="overlay-box overlay-box-large">
+            <h2>🎮 Modos Especiales</h2>
+            <button id="time-trial-btn" class="mode-btn">⏱️ Contrarreloj (3 min)</button>
+            <button id="no-mistakes-btn" class="mode-btn">💯 Sin Errores Permitidos</button>
+            <button id="blind-mode-btn" class="mode-btn">👁️ Modo Ciego (Sin resaltar)</button>
+            <button class="overlay-btn back-btn">Volver</button>
         </div>
     </div>
 
